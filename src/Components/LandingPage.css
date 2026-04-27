@@ -1,0 +1,87 @@
+/* Overlay correctement au-dessus du background mais sous le contenu */
+.hero-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(11,116,222,0.7);
+  z-index: 0;
+}
+/* garantir que le contenu soit au-dessus de l'overlay */
+.hero-wrapper > * { position: relative; z-index: 1; }
+
+/* Titres et textes du hero */
+.hero-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  line-height: 1.05;
+}
+.hero-subtitle {
+  font-size: 1rem;
+  opacity: 0.95;
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* CTA boutons - hover, focus accessibles */
+.btn-primary {
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.btn-primary:hover { background-color: #075bb8; transform: translateY(-2px); }
+.btn-secondary:hover { background-color: #e6f2ff; }
+.btn-outline:hover { background-color: rgba(11,116,222,0.06); }
+
+.btn-primary:focus, .btn-secondary:focus, .btn-outline:focus {
+  outline: 3px solid rgba(11,116,222,0.22);
+  outline-offset: 2px;
+}
+
+/* Quick info items */
+.quick-info li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255,255,255,0.06);
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+}
+
+/* Cartes et interactions */
+.card {
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+.card:hover {
+  box-shadow: 0 8px 24px rgba(11,20,56,0.06);
+  transform: translateY(-6px);
+}
+
+/* Hero image responsive */
+.hero-image {
+  height: 220px;
+  min-height: 160px;
+}
+
+/* Formulaires */
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: #0b74de;
+  box-shadow: 0 0 0 3px rgba(11,116,222,0.08);
+}
+
+/* Accessibilité utilitaire */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Petits écrans */
+@media (max-width: 480px) {
+  .hero-title { font-size: 1.5rem; }
+  .hero-subtitle { font-size: 0.95rem; }
+  .hero-image { height: 150px; }
+  .cta-group { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-secondary, .btn-outline { width: 100%; text-align: center; }
+}
